@@ -24,6 +24,30 @@
           "value": "该恒等式给同一数列提供了两种有限组合解释。一侧划分任意子集，同一块中不能出现相邻整数。另一侧划分整个较大的区间，连续三点的两端若同属一块，中间点也必须属于该块。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the only left object is the empty carrier with its empty partition, and the only right object is the singleton partition. At index one the left pair and the right triple restrictions have no eligible starting positions.",
+        "correspondence": {
+          "conclusion": "The finite cardinalities of the two constrained types are equal at each natural-number index starting with zero.",
+          "correspondence": "Add one to a zero-based finite index to recover the corresponding positive integer. The Lean strict upper bounds then give exactly the manuscript’s inclusive bounds, and the two subtype predicates select the two counted classes.",
+          "definitions": "A partial partition is a subset of the finite interval together with an equivalence relation on that subset. A full partition is an equivalence relation on the whole larger interval. The classes of each relation are the nonempty blocks.",
+          "hypotheses": "The left restriction excludes sharing a block at every adjacent pair of ambient positions. The right restriction puts the middle position in the endpoints’ block whenever those endpoints share a block in a consecutive triple.",
+          "reviewer": "site-review-yVQPYU56zcPyMU813OTS9z3V1ybZLa9sbMHkE-vLNPs",
+          "scope": "The target is the full total-count identity from the 2019 comment. The reference to the swap scan credits the later proof of that equality. The separately registered block-count refinement and the generating-function question have their own scopes.",
+          "source_statement": "OEIS A261041 names the left-hand count and records Gus Wiseman’s November 25, 2019 conjecture that the stated class on the next interval has the same count. The offset starts the count at zero."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite indices, sets, equivalence relations, natural cardinalities and arithmetic bounds. The separate proof imports Trureturing’s pinned partition module.",
+        "domains": "The outer index ranges over all natural numbers. The left carrier ranges through all subsets of the finite type of size given by that index. The right setoid lives on the finite type with one more element.",
+        "evidence": {
+          "audit_sha256": "aeb2468d3eee8566f757f50ba374ad6f8321210e44bb97e7b2b62706d9eb6b03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10e065c93a7fc77c8ad648cd43a06df61dc17b781e4c06dc319ce84f15670f03"
+        },
+        "nonvacuity": "The empty carrier with its unique setoid is an admissible left object at every index. The equality relation gives a full partition into singleton blocks and satisfies the right condition at every index.",
+        "preparer": "site-publication-ac9669788a390b14ab5ea3de28c3a4c27e034104",
+        "reviewer": "site-review-yVQPYU56zcPyMU813OTS9z3V1ybZLa9sbMHkE-vLNPs",
+        "source_sha256": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36",
+        "target_digest": "bf5309dc7f94a3801501755beed13be0364d2dbd955091dbeaa123df405bb84b"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "ac9669788a390b14ab5ea3de28c3a4c27e034104",
         "sha256": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf5309dc7f94a3801501755beed13be0364d2dbd955091dbeaa123df405bb84b"
     }
   }
