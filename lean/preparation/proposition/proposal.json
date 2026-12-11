@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, write $[n]=\\{1,\\ldots,n\\}$ and $[0]=\\varnothing$.",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Nat.card (WisemanLeft n) = Nat.card (WisemanRight n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_n$ consist of the partitions of all subsets $S\\subseteq[n]$",
+      "id": "partial-carrier",
+      "lean_fragment": "structure WisemanPartialPartition (n : ℕ) where\n  carrier : Set (Fin n)\n  blocks : Setoid carrier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no block contains both $x$ and $x+1$ for any $x$ with $1\\le x<x+1\\le n$.",
+      "id": "adjacent-pairs",
+      "lean_fragment": "def WisemanPartialPartition.SameBlock {n : ℕ}\n    (p : WisemanPartialPartition n) (i j : Fin n) : Prop :=\n  ∃ (hi : i ∈ p.carrier) (hj : j ∈ p.carrier), p.blocks ⟨i, hi⟩ ⟨j, hj⟩\n\ndef wisemanNoConsecutive {n : ℕ} (p : WisemanPartialPartition n) : Prop :=\n  ∀ (i : ℕ) (h : i + 1 < n), ¬ p.SameBlock ⟨i, by omega⟩ ⟨i + 1, h⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_n$ consist of the partitions of the whole set $[n+1]$ such that, for every $x$ with $1\\le x$ and $x+2\\le n+1$, if $x$ and $x+2$ belong to the same block, then $x+1$ belongs to that block as well.",
+      "id": "whole-interval-triples",
+      "lean_fragment": "def wisemanTripleCondition {n : ℕ} (s : Setoid (Fin (n + 1))) : Prop :=\n  ∀ (i : ℕ) (h : i + 2 < n + 1), s ⟨i, by omega⟩ ⟨i + 2, h⟩ →\n    s ⟨i, by omega⟩ ⟨i + 1, by omega⟩\n\nabbrev WisemanLeft (n : ℕ) := {p : WisemanPartialPartition n // wisemanNoConsecutive p}\n\nabbrev WisemanRight (n : ℕ) := {s : Setoid (Fin (n + 1)) // wisemanTripleCondition s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|L_n|=|R_n|\\qquad\\text{for every }n\\ge 0.$$",
+      "id": "count-equality",
+      "lean_fragment": "∀ n : ℕ, Nat.card (WisemanLeft n) = Nat.card (WisemanRight n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition is an unordered family of pairwise disjoint nonempty blocks whose union is the set being partitioned. The empty subset is allowed and has one partition, with no blocks. Consecutiveness is measured in the ambient integer interval. At $n=0$ the right-hand class contains the unique partition of $\\{1\\}$.",
+      "id": "partitions-and-zero",
+      "lean_fragment": "structure WisemanPartialPartition (n : ℕ) where\n  carrier : Set (Fin n)\n  blocks : Setoid carrier\n\ndef WisemanPartialPartition.SameBlock {n : ℕ}\n    (p : WisemanPartialPartition n) (i j : Fin n) : Prop :=\n  ∃ (hi : i ∈ p.carrier) (hj : j ∈ p.carrier), p.blocks ⟨i, hi⟩ ⟨j, hj⟩\n\ndef wisemanNoConsecutive {n : ℕ} (p : WisemanPartialPartition n) : Prop :=\n  ∀ (i : ℕ) (h : i + 1 < n), ¬ p.SameBlock ⟨i, by omega⟩ ⟨i + 1, h⟩\n\ndef wisemanTripleCondition {n : ℕ} (s : Setoid (Fin (n + 1))) : Prop :=\n  ∀ (i : ℕ) (h : i + 2 < n + 1), s ⟨i, by omega⟩ ⟨i + 2, h⟩ →\n    s ⟨i, by omega⟩ ⟨i + 1, by omega⟩\n\nabbrev WisemanLeft (n : ℕ) := {p : WisemanPartialPartition n // wisemanNoConsecutive p}\n\nabbrev WisemanRight (n : ℕ) := {s : Setoid (Fin (n + 1)) // wisemanTripleCondition s}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac9669788a390b14ab5ea3de28c3a4c27e034104",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full counting identity for every nonnegative integer. It represents each partial partition by its carrier and an equivalence relation on that carrier, and each full partition by an equivalence relation on the larger interval.",
+      "credit": "Alois P. Heinz entered OEIS sequence A261041 in 2015. Gus Wiseman proposed the counting equality in his comment of November 25, 2019. In 2024 Max Alekseyev gave a generating function for the sequence. Trureturing later proved the full identity by a reversible bijection.",
+      "motivation": "The conjecture gives two interpretations of the same sequence. One counts partitions of arbitrary subsets with adjacent integers separated. The other counts partitions of the next whole interval in which equal-block endpoints of a consecutive triple force the middle into their block.",
+      "statement": "For each nonnegative integer $n$, write $[n]=\\{1,\\ldots,n\\}$ and $[0]=\\varnothing$. Let $L_n$ consist of the partitions of all subsets $S\\subseteq[n]$ such that no block contains both $x$ and $x+1$ for any $x$ with $1\\le x<x+1\\le n$. Let $R_n$ consist of the partitions of the whole set $[n+1]$ such that, for every $x$ with $1\\le x$ and $x+2\\le n+1$, if $x$ and $x+2$ belong to the same block, then $x+1$ belongs to that block as well. Prove that\n\n$$|L_n|=|R_n|\\qquad\\text{for every }n\\ge 0.$$",
+      "title": "Wiseman’s counting identity for restricted set partitions"
+    },
+    "zh": {
+      "contribution": "形式化目标陈述对每个非负整数都成立的完整计数恒等式。左侧用子集及其上的等价关系表示部分划分，右侧用整个较大区间上的等价关系表示全划分。",
+      "credit": "Alois P. Heinz 于 2015 年录入 OEIS 数列 A261041。Gus Wiseman 在 2019 年 11 月 25 日的评论中提出计数等式。Max Alekseyev 于 2024 年给出该数列的生成函数。Trureturing 随后以可逆双射证明完整恒等式。",
+      "motivation": "这项猜想给同一数列提供两种组合解释。一侧数任意子集的划分，其中相邻整数不能同块。另一侧数多一个点的整个区间的划分，其中连续三点的两端同块时，中间点也必须属于该块。",
+      "statement": "对每个非负整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$，约定 $[0]=\\varnothing$。令 $L_n$ 由 $[n]$ 的各个子集 $S\\subseteq[n]$ 的划分组成，其中每个块都满足以下限制。对所有满足 $1\\le x<x+1\\le n$ 的 $x$，该块不能同时包含 $x$ 和 $x+1$。令 $R_n$ 由整个集合 $[n+1]$ 的划分组成，并要求对每个满足 $1\\le x$ 且 $x+2\\le n+1$ 的 $x$，若 $x$ 和 $x+2$ 同属一块，则 $x+1$ 也属于该块。证明\n\n$$|L_n|=|R_n|\\qquad(n\\ge 0).$$",
+      "title": "Wiseman 关于受限集合划分的计数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235502-4A44-WisemanA261041RestrictedSetPartitionCounts",
+  "review_scope": {
+    "boundary_cases": "At zero the only left object is the empty carrier with its empty partition, and the only right object is the singleton partition. At index one the left pair and the right triple restrictions have no eligible starting positions.",
+    "correspondence": {
+      "conclusion": "The finite cardinalities of the two constrained types are equal at each natural-number index starting with zero.",
+      "correspondence": "Add one to a zero-based finite index to recover the corresponding positive integer. The Lean strict upper bounds then give exactly the manuscript’s inclusive bounds, and the two subtype predicates select the two counted classes.",
+      "definitions": "A partial partition is a subset of the finite interval together with an equivalence relation on that subset. A full partition is an equivalence relation on the whole larger interval. The classes of each relation are the nonempty blocks.",
+      "hypotheses": "The left restriction excludes sharing a block at every adjacent pair of ambient positions. The right restriction puts the middle position in the endpoints’ block whenever those endpoints share a block in a consecutive triple.",
+      "reviewer": "site-review-yVQPYU56zcPyMU813OTS9z3V1ybZLa9sbMHkE-vLNPs",
+      "scope": "The target is the full total-count identity from the 2019 comment. The reference to the swap scan credits the later proof of that equality. The separately registered block-count refinement and the generating-function question have their own scopes.",
+      "source_statement": "OEIS A261041 names the left-hand count and records Gus Wiseman’s November 25, 2019 conjecture that the stated class on the next interval has the same count. The offset starts the count at zero."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite indices, sets, equivalence relations, natural cardinalities and arithmetic bounds. The separate proof imports Trureturing’s pinned partition module.",
+    "domains": "The outer index ranges over all natural numbers. The left carrier ranges through all subsets of the finite type of size given by that index. The right setoid lives on the finite type with one more element.",
+    "nonvacuity": "The empty carrier with its unique setoid is an admissible left object at every index. The equality relation gives a full partition into singleton blocks and satisfies the right condition at every index.",
+    "preparer": "site-publication-ac9669788a390b14ab5ea3de28c3a4c27e034104",
+    "reviewer": "site-review-yVQPYU56zcPyMU813OTS9z3V1ybZLa9sbMHkE-vLNPs",
+    "source_sha256": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36",
+    "target_digest": "bf5309dc7f94a3801501755beed13be0364d2dbd955091dbeaa123df405bb84b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A261041, Comments, Gus Wiseman’s November 25, 2019 conjecture. See also Name and Offset.",
+    "path": "README.md",
+    "prior_credit": "Alois P. Heinz entered the sequence in 2015. Gus Wiseman proposed the equality in 2019. Max Alekseyev supplied a generating function for the sequence in 2024. The Trureturing development proves the full counting identity via a reversible bijection.",
+    "revision": "ac9669788a390b14ab5ea3de28c3a4c27e034104",
+    "sha256": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36"
+  },
+  "source_digest": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36",
+  "sources": {
+    "README.md": {
+      "sha256": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure WisemanPartialPartition (n : ℕ) where\n  carrier : Set (Fin n)\n  blocks : Setoid carrier\n\ndef WisemanPartialPartition.SameBlock {n : ℕ}\n    (p : WisemanPartialPartition n) (i j : Fin n) : Prop :=\n  ∃ (hi : i ∈ p.carrier) (hj : j ∈ p.carrier), p.blocks ⟨i, hi⟩ ⟨j, hj⟩\n\ndef wisemanNoConsecutive {n : ℕ} (p : WisemanPartialPartition n) : Prop :=\n  ∀ (i : ℕ) (h : i + 1 < n), ¬ p.SameBlock ⟨i, by omega⟩ ⟨i + 1, h⟩\n\ndef wisemanTripleCondition {n : ℕ} (s : Setoid (Fin (n + 1))) : Prop :=\n  ∀ (i : ℕ) (h : i + 2 < n + 1), s ⟨i, by omega⟩ ⟨i + 2, h⟩ →\n    s ⟨i, by omega⟩ ⟨i + 1, by omega⟩\n\nabbrev WisemanLeft (n : ℕ) := {p : WisemanPartialPartition n // wisemanNoConsecutive p}\n\nabbrev WisemanRight (n : ℕ) := {s : Setoid (Fin (n + 1)) // wisemanTripleCondition s}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Nat.card (WisemanLeft n) = Nat.card (WisemanRight n)\n",
+    "state": "preparing",
+    "target_digest": "bf5309dc7f94a3801501755beed13be0364d2dbd955091dbeaa123df405bb84b"
+  },
+  "target_id": "proposition"
+}
