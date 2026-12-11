@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the left ambient interval is empty and the full interval on the right has exactly one point.",
+      "clause": "domain",
+      "conclusion": "The binder attaches the cardinality equality to each index and therefore covers the entire sequence.",
+      "definitions": "The finite type of size given by the index enumerates the positive interval by adding one to each zero-based index.",
+      "dependencies": "Mathlib provides natural numbers and finite index types, with no extra arithmetic assumptions on the sequence index.",
+      "hypotheses": "The natural-number domain supplies nonnegativity for every index in the conclusion. The valid ranges for pairs and triples are specified inside the two classes.",
+      "nonvacuity": "The outer range includes every listed sequence index, and both counted classes have an admissible partition at each index.",
+      "quantifiers": "The outer binder ranges over every natural number including zero, in agreement with the OEIS offset and the manuscript.",
+      "scope_and_credit": "The matching range comes from the OEIS Name, Comments and Offset fields. Gus Wiseman stated the equality in his 2019 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier has exactly one relation and hence contributes its unique empty partition even at index zero.",
+      "clause": "partial-carrier",
+      "conclusion": "The left count includes each partition of each eligible subset as a single object, with blocks identified by their equivalence relation.",
+      "definitions": "The structure stores a set of finite indices and a setoid on the subtype of its members. The setoid classes are exactly the blocks of the partition.",
+      "dependencies": "Mathlib sets, subtypes and setoids express the carrier and the partition directly. The constraint uses no enumerative assumption.",
+      "hypotheses": "All carriers are available to the type. The adjacent-pair predicate is imposed when taking the left subtype.",
+      "nonvacuity": "The empty carrier provides a left witness for every ambient size and satisfies the adjacent-pair restriction.",
+      "quantifiers": "For each natural-number index the carrier can be any subset of the ambient finite type, with a choice of partition for that carrier.",
+      "scope_and_credit": "The arbitrary-subset part of the statement is given by the OEIS Name field of the sequence entered by Alois P. Heinz.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no eligible adjacent pair at index zero or one. A missing carrier member also prevents the pair from sharing a block.",
+      "clause": "adjacent-pairs",
+      "conclusion": "The predicate excludes a block containing both members of any consecutive pair, including pairs whose two members lie in the carrier.",
+      "definitions": "The shared-block relation requires proofs of both carrier memberships and applies the partition setoid to the two member subtypes.",
+      "dependencies": "The only bound witnesses used in the fragment concern the finite indices formed from the start and its successor.",
+      "hypotheses": "After adding one to the indices, the Lean bound describes exactly two consecutive positive integers in the manuscript interval.",
+      "nonvacuity": "The empty carrier satisfies the restriction for every valid ambient pair, and singleton blocks satisfy it for every carrier.",
+      "quantifiers": "The predicate checks every natural-number starting index whose successor lies in the ambient interval.",
+      "scope_and_credit": "This is the consecutive-integer restriction of the OEIS Name. The ambient interval determines adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The larger intervals at index zero and one contain one and two positions respectively, so the triple condition there has no eligible start.",
+      "clause": "whole-interval-triples",
+      "conclusion": "The implication puts the first and middle positions in the same block when the endpoints share a block. Equivalence makes this the endpoints’ common block.",
+      "definitions": "The full class uses a setoid on the entire finite type of size one more than the index, and its equivalence classes are the blocks.",
+      "dependencies": "The type relies on finite indices and equivalence relations from Mathlib. The bound on the last point ensures the preceding two indices exist.",
+      "hypotheses": "The Lean strict bound on the second successor becomes the inclusive upper bound in the positive interval. The implication assumes that the endpoints share a block.",
+      "nonvacuity": "The equality relation on the whole interval provides an admissible partition because distinct endpoints occupy distinct singleton blocks.",
+      "quantifiers": "Every natural-number start with its second successor in the larger interval is tested in the triple predicate.",
+      "scope_and_credit": "The full-interval size and the direction of the triple implication come directly from Gus Wiseman’s November 2019 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero each type has one element, agreeing with the initial value and the singleton example in the original comment.",
+      "clause": "count-equality",
+      "conclusion": "The proposition states equality of the total left and right cardinalities. The pinned Trureturing result has the same orientation and full index range.",
+      "definitions": "Natural cardinality counts each subtype of partitions selected by its class predicate. Each type is finite because there are finitely many carriers and relations.",
+      "dependencies": "Natural cardinality is supplied by Mathlib. The pinned upstream proof uses a reversible equivalence between the two restricted classes.",
+      "hypotheses": "The left adjacency condition and the right triple condition are already present in the two counted subtypes.",
+      "nonvacuity": "Each type has an admissible element for every index, and finiteness gives their ordinary finite counts.",
+      "quantifiers": "The equality is universally quantified over natural numbers, covering the zero term and every later term.",
+      "scope_and_credit": "Wiseman proposed the equality in OEIS A261041, and Trureturing’s Blueprint theorem 1.8 records the complete later formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both predicates are satisfied because no adjacent pair or consecutive triple fits. The empty and singleton setoids are each unique.",
+      "clause": "partitions-and-zero",
+      "conclusion": "At zero the left type describes the unique empty partition and the right type describes the unique partition of the singleton interval.",
+      "definitions": "The equivalence classes of a setoid on its underlying type are pairwise disjoint, nonempty blocks covering that type. They form an unordered family.",
+      "dependencies": "Setoids and finite types already represent these boundary objects in the frozen Mathlib definitions.",
+      "hypotheses": "Consecutiveness is tested by the two ambient successor bounds. The carrier can be empty, and the right domain always contains the initial point.",
+      "nonvacuity": "At higher indices the left empty partition and the right partition into singletons still witness admissibility.",
+      "quantifiers": "The definitions apply at every index, with the zero case obtained by specializing the two finite intervals.",
+      "scope_and_credit": "The OEIS Offset field and Wiseman’s first example support the zero boundary. The manuscript makes the standard partition conventions explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10e065c93a7fc77c8ad648cd43a06df61dc17b781e4c06dc319ce84f15670f03",
+  "repository": "lean4human/L4H-20261210-235502-4A44-WisemanA261041RestrictedSetPartitionCounts",
+  "reviewer_operation": "site-review-yVQPYU56zcPyMU813OTS9z3V1ybZLa9sbMHkE-vLNPs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original OEIS Name, Comments and Offset fields determine the two counted classes, the one-direction triple implication, the equality of counts and the starting index. The six clauses account for both domains, the restrictions and the empty and singleton conventions. The dated comment identifies Gus Wiseman as proposer. The proof citation identifies the later pinned theorem for this full identity.",
+  "source_digest": "007b85dc1f21c332b15b4dce3ae070a4fa9d20bb3bbbe5f6d4fb11c32311bf36",
+  "target_id": "proposition"
+}
